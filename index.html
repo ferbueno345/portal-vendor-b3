@@ -1,0 +1,1346 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portal Vendor B3</title>
+<style>
+:root{
+  --navy-900:#0b1526;
+  --navy-800:#101d33;
+  --navy-700:#16233c;
+  --blue-600:#2f5ed4;
+  --blue-500:#3b6ce0;
+  --blue-100:#e8eefb;
+  --amber-500:#e8912a;
+  --amber-100:#fdf1de;
+  --green-600:#1e9e6b;
+  --green-100:#e3f7ee;
+  --grey-500:#94a3b8;
+  --grey-600:#64748b;
+  --grey-100:#eef1f5;
+  --purple-500:#8b5cf6;
+  --purple-600:#6d4fe0;
+  --purple-100:#efeafe;
+  --red-500:#dd4b4b;
+  --red-100:#fce9e9;
+  --ink-900:#101828;
+  --ink-700:#3b4457;
+  --ink-500:#6b7488;
+  --ink-300:#c6cbd6;
+  --paper:#f5f7fb;
+  --card:#ffffff;
+  --line:#e6e9f0;
+  --radius:12px;
+  --shadow:0 1px 2px rgba(16,24,40,.04), 0 1px 6px rgba(16,24,40,.05);
+  --font: -apple-system, "Segoe UI", Inter, Roboto, Helvetica, Arial, sans-serif;
+}
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;background:var(--paper);color:var(--ink-900);font-family:var(--font);}
+.app{display:flex;min-height:100vh;}
+
+/* SIDEBAR */
+.sidebar{width:248px;flex-shrink:0;background:linear-gradient(135deg,#020e63 0%,#0015a3 45%,#01105e 100%);color:#fff;display:flex;flex-direction:column;padding:20px 14px;position:sticky;top:0;height:100vh;}
+.brand{display:flex;align-items:center;gap:10px;padding:6px 8px 22px 8px;}
+.brand .mark{width:34px;height:34px;border-radius:8px;background:#fff;color:var(--navy-900);font-weight:800;font-size:15px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.brand .name{font-weight:700;font-size:15px;letter-spacing:.2px;}
+.nav{display:flex;flex-direction:column;gap:2px;flex:1;}
+.nav button{all:unset;cursor:pointer;display:flex;align-items:center;gap:11px;padding:10px 12px;border-radius:9px;color:#aab3c5;font-size:13.5px;font-weight:500;transition:background .12s, color .12s;}
+.nav button .ic{width:17px;height:17px;flex-shrink:0;opacity:.85;}
+.nav button:hover{background:rgba(255,255,255,.06);color:#fff;}
+.nav button.active{background:rgba(255,255,255,.16);color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.18);}
+.nav button.active .ic{opacity:1;}
+.help-card{background:rgba(255,255,255,.09);border-radius:12px;padding:14px;margin-top:10px;}
+.help-card h4{margin:0 0 4px;font-size:13px;}
+.help-card p{margin:0 0 10px;font-size:11.5px;color:#9aa4b8;}
+.help-row{display:flex;align-items:center;gap:8px;font-size:12px;color:#c6cde0;margin-bottom:6px;}
+.help-btn{all:unset;cursor:pointer;display:block;text-align:center;background:#fff;color:var(--navy-900);font-weight:700;font-size:12.5px;padding:9px;border-radius:8px;margin-top:8px;}
+
+/* MAIN */
+.main{flex:1;min-width:0;}
+.topbar{display:flex;align-items:center;gap:16px;padding:14px 28px;background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5;}
+.search{flex:1;max-width:460px;position:relative;}
+.search input{width:100%;padding:9px 14px 9px 34px;border-radius:9px;border:1px solid var(--line);background:var(--paper);font-size:13px;font-family:var(--font);}
+.search input:focus{outline:2px solid var(--blue-500);outline-offset:0;}
+.search .sic{position:absolute;left:11px;top:50%;transform:translateY(-50%);width:14px;height:14px;color:var(--ink-500);}
+.topbar-right{margin-left:auto;display:flex;align-items:center;gap:16px;}
+.bell{position:relative;width:20px;height:20px;color:var(--ink-700);cursor:pointer;}
+.dot{position:absolute;top:-3px;right:-3px;width:8px;height:8px;border-radius:50%;background:var(--red-500);border:1.5px solid #fff;}
+.user-chip{display:flex;align-items:center;gap:9px;cursor:pointer;}
+.avatar{width:32px;height:32px;border-radius:9px;background:var(--blue-600);color:#fff;font-weight:700;font-size:12px;display:flex;align-items:center;justify-content:center;}
+.user-chip .u-name{font-size:13px;font-weight:600;line-height:1.1;}
+.user-chip .u-sub{font-size:11px;color:var(--ink-500);}
+.dropdown-panel{position:absolute;top:calc(100% + 12px);background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 32px rgba(16,24,40,.14);z-index:30;overflow:hidden;}
+.dropdown-panel .dd-head{padding:12px 14px;font-size:12.5px;font-weight:700;border-bottom:1px solid var(--line);color:var(--ink-900);}
+.dropdown-panel .dd-empty{padding:26px 16px;text-align:center;font-size:12.5px;color:var(--ink-500);}
+.dropdown-panel .dd-item{display:flex;gap:10px;align-items:flex-start;padding:11px 14px;border-bottom:1px solid var(--line);cursor:pointer;}
+.dropdown-panel .dd-item:last-child{border-bottom:none;}
+.dropdown-panel .dd-item:hover{background:var(--paper);}
+.dropdown-panel .dd-item .dd-ic{font-size:15px;flex-shrink:0;}
+.dropdown-panel .dd-item .dd-title{font-size:12.5px;font-weight:700;color:var(--ink-900);margin-bottom:2px;}
+.dropdown-panel .dd-item .dd-sub{font-size:11px;color:var(--ink-500);}
+.dropdown-panel .dd-menu-item{display:flex;align-items:center;gap:9px;padding:11px 14px;font-size:13px;font-weight:600;color:var(--ink-700);cursor:pointer;}
+.dropdown-panel .dd-menu-item:hover{background:var(--paper);}
+.dropdown-panel .dd-menu-item.danger{color:var(--red-500);}
+
+.content{padding:26px 28px 60px;}
+.page-head{margin-bottom:20px;}
+.page-head h1{margin:0 0 4px;font-size:22px;font-weight:700;letter-spacing:-.2px;}
+.page-head p{margin:0;font-size:13.5px;color:var(--ink-500);}
+.page-head-row{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;}
+.btn-primary{all:unset;cursor:pointer;background:var(--navy-900);color:#fff;font-size:13px;font-weight:600;padding:10px 16px;border-radius:9px;display:flex;align-items:center;gap:7px;}
+.btn-primary:hover{background:var(--blue-600);}
+.btn-blue{all:unset;cursor:pointer;background:linear-gradient(135deg,#020e63 0%,#0015a3 60%,#01105e 100%);color:#fff;font-size:13px;font-weight:600;padding:10px 16px;border-radius:9px;display:flex;align-items:center;gap:7px;}
+.btn-blue:hover{filter:brightness(1.12);}
+.btn-outline{all:unset;cursor:pointer;background:#fff;border:1px solid var(--line);color:var(--ink-700);font-size:13px;font-weight:600;padding:9px 14px;border-radius:9px;display:flex;align-items:center;gap:7px;}
+.btn-outline:hover{border-color:var(--blue-500);color:var(--blue-600);}
+
+/* GRID / CARDS */
+.grid{display:grid;gap:16px;}
+.g4{grid-template-columns:repeat(4,1fr);}
+.g6{grid-template-columns:repeat(6,1fr);}
+.g3{grid-template-columns:repeat(3,1fr);}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px;}
+.kpi .k-label{font-size:12.5px;color:var(--ink-500);font-weight:600;margin-bottom:10px;}
+.kpi .k-value{font-size:26px;font-weight:800;letter-spacing:-.5px;}
+.kpi .k-sub{font-size:12px;margin-top:6px;font-weight:600;}
+.up{color:var(--green-600);}
+.down{color:var(--red-500);}
+.warn{color:var(--red-500);}
+.ok{color:var(--green-600);}
+
+.section-title{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;}
+.section-title h3{margin:0;font-size:15px;font-weight:700;}
+.link{color:var(--blue-600);font-size:12.5px;font-weight:600;text-decoration:none;cursor:pointer;}
+
+.two-col{display:grid;grid-template-columns:1.55fr 1fr;gap:18px;align-items:stretch;}
+
+/* Process list */
+.proc-list{display:flex;flex-direction:column;gap:6px;}
+.proc-item{display:flex;align-items:center;gap:10px;padding:11px 10px;border-radius:9px;cursor:pointer;border:1px solid transparent;}
+.proc-item:hover{background:var(--paper);}
+.proc-item.active{background:var(--blue-100);border-color:#c9d9f7;}
+.proc-ic{width:34px;height:34px;border-radius:8px;background:var(--blue-100);color:var(--blue-600);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:15px;}
+.proc-item .p-name{font-size:13.5px;font-weight:700;}
+.proc-item .p-sub{font-size:11.5px;color:var(--ink-500);}
+
+.tag{display:inline-flex;align-items:center;padding:3px 9px;border-radius:20px;font-size:11px;font-weight:700;}
+.tag-blue{background:var(--blue-100);color:var(--blue-600);}
+.tag-amber{background:var(--amber-100);color:var(--amber-500);}
+.tag-green{background:var(--green-100);color:var(--green-600);}
+.tag-grey{background:var(--grey-100);color:var(--grey-600);}
+.tag-purple{background:var(--purple-100);color:var(--purple-600);}
+.tag-red{background:var(--red-100);color:var(--red-500);}
+
+.tabs-inline{display:flex;gap:22px;border-bottom:1px solid var(--line);margin:16px 0 16px;}
+.tabs-inline button{all:unset;cursor:pointer;padding:9px 2px;font-size:13px;font-weight:600;color:var(--ink-500);border-bottom:2px solid transparent;}
+.tabs-inline button.active{color:var(--navy-900);border-color:var(--blue-600);}
+
+.flow{display:flex;align-items:center;gap:0;margin:6px 0 20px;}
+.flow-step{display:flex;flex-direction:column;align-items:center;gap:7px;flex:1;position:relative;}
+.flow-circle{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;background:var(--blue-100);color:var(--blue-600);z-index:1;}
+.flow-circle.done{background:var(--green-600);color:#fff;}
+.flow-circle.current{background:var(--amber-500);color:#fff;}
+.flow-step span{font-size:11.5px;color:var(--ink-500);font-weight:600;}
+.flow-line{position:absolute;top:19px;left:50%;width:100%;height:2px;background:var(--line);z-index:0;}
+.flow-step:last-child .flow-line{display:none;}
+
+.kv-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px 22px;margin-bottom:6px;}
+.kv-grid .k{font-size:11px;color:var(--ink-500);font-weight:600;text-transform:uppercase;letter-spacing:.3px;margin-bottom:4px;}
+.kv-grid .v{font-size:13.5px;font-weight:700;}
+
+.checklist{display:flex;flex-direction:column;gap:9px;}
+.check-row{display:flex;align-items:center;gap:10px;font-size:13px;}
+.check-row .box{width:16px;height:16px;border-radius:4px;border:1.6px solid var(--blue-500);flex-shrink:0;}
+.check-row .box.on{background:var(--blue-500);}
+.req-tag{margin-left:auto;font-size:10.5px;font-weight:700;color:var(--ink-500);}
+
+/* Kanban */
+.kanban{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;}
+.kanban5{grid-template-columns:repeat(5,1fr);}
+.kanban4{grid-template-columns:repeat(4,1fr);}
+.kcol{background:var(--paper);border-radius:11px;padding:12px;min-height:120px;}
+.kcol-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;font-size:12.5px;font-weight:700;}
+.kcol-head .count{background:#fff;border:1px solid var(--line);border-radius:20px;padding:1px 8px;font-size:11px;}
+.kcard{background:#fff;border:1px solid var(--line);border-radius:9px;padding:10px 11px;margin-bottom:8px;box-shadow:var(--shadow);cursor:grab;}
+.kcard:active{cursor:grabbing;opacity:.7;}
+.kcard .t{font-size:12.5px;font-weight:700;margin-bottom:3px;}
+.kcard .s{font-size:11px;color:var(--ink-500);display:flex;align-items:center;gap:6px;}
+.kdot{width:7px;height:7px;border-radius:50%;}
+
+/* Tables */
+table{width:100%;border-collapse:collapse;}
+th{text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:.3px;color:var(--ink-500);font-weight:700;padding:10px 12px;border-bottom:1px solid var(--line);}
+td{padding:12px;font-size:13px;border-bottom:1px solid var(--line);vertical-align:middle;}
+tr:last-child td{border-bottom:none;}
+tbody tr{cursor:pointer;}
+tbody tr:hover{background:var(--paper);}
+.doc-name{display:flex;align-items:center;gap:10px;font-weight:700;}
+.doc-ic{width:30px;height:30px;border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:10.5px;font-weight:800;flex-shrink:0;}
+.doc-ic-pdf{background:var(--red-100);color:var(--red-500);}
+.doc-ic-xls{background:var(--green-100);color:var(--green-600);}
+.doc-ic-api{background:var(--grey-100);color:var(--grey-600);}
+.doc-ic-docx{background:var(--blue-100);color:var(--blue-600);}
+.doc-ic-png{background:var(--amber-100);color:var(--amber-500);}
+.icon-btn{all:unset;cursor:pointer;width:28px;height:28px;border-radius:7px;display:inline-flex;align-items:center;justify-content:center;color:var(--ink-500);}
+.icon-btn:hover{background:var(--paper);color:var(--navy-900);}
+
+/* filters bar */
+.filters{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:16px;}
+select, .fake-input{font-family:var(--font);font-size:12.5px;font-weight:600;color:var(--ink-700);background:#fff;border:1px solid var(--line);border-radius:9px;padding:8px 10px;}
+.filters .grow{flex:1;min-width:180px;}
+
+/* chat detail */
+.timeline{display:flex;flex-direction:column;gap:0;}
+.tl-item{display:grid;grid-template-columns:36px 1fr;gap:12px;padding-bottom:22px;position:relative;}
+.tl-item:not(:last-child)::before{content:"";position:absolute;left:17px;top:34px;bottom:0;width:2px;background:var(--line);}
+.tl-dot{width:34px;height:34px;border-radius:50%;background:var(--blue-100);color:var(--blue-600);display:flex;align-items:center;justify-content:center;font-size:14px;}
+.tl-dot.g{background:var(--green-100);color:var(--green-600);}
+.tl-dot.a{background:var(--amber-100);color:var(--amber-500);}
+.tl-body .who{font-size:12.5px;font-weight:700;margin-bottom:2px;}
+.tl-body .when{font-size:11px;color:var(--ink-500);font-weight:600;margin-bottom:6px;}
+.tl-body .msg{font-size:13px;color:var(--ink-700);background:var(--paper);border-radius:10px;padding:11px 13px;line-height:1.5;}
+.attach{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:7px 10px;margin-top:8px;font-size:12px;font-weight:600;width:fit-content;}
+
+.chip-status{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:700;padding:5px 11px;border-radius:20px;}
+
+.donut-wrap{display:flex;align-items:center;gap:18px;}
+.legend{display:flex;flex-direction:column;gap:8px;font-size:12.5px;}
+.legend .row{display:flex;align-items:center;gap:8px;}
+.legend .sw{width:9px;height:9px;border-radius:3px;}
+
+.bar-chart{display:flex;align-items:flex-end;gap:6px;height:120px;}
+.bar-chart .bcol{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;justify-content:flex-end;height:100%;}
+.bar-chart .b{width:100%;border-radius:4px 4px 0 0;}
+.bar-chart .lbl{font-size:10px;color:var(--ink-500);font-weight:600;}
+
+.progress{height:7px;background:var(--line);border-radius:20px;overflow:hidden;}
+.progress > div{height:100%;background:var(--blue-500);border-radius:20px;}
+
+.insight-row{display:flex;gap:10px;padding:11px 0;border-bottom:1px solid var(--line);}
+.insight-row:last-child{border-bottom:none;}
+.insight-ic{width:30px;height:30px;border-radius:8px;background:var(--amber-100);color:var(--amber-500);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:14px;}
+.insight-row p{margin:0;font-size:12.5px;color:var(--ink-700);line-height:1.45;}
+
+.hidden{display:none !important;}
+.pill-tabs{display:flex;gap:6px;background:var(--paper);padding:4px;border-radius:10px;width:fit-content;}
+.pill-tabs button{all:unset;cursor:pointer;font-size:12px;font-weight:700;padding:7px 13px;border-radius:8px;color:var(--ink-500);}
+.pill-tabs button.active{background:#fff;color:var(--navy-900);box-shadow:var(--shadow);}
+
+.contact-row{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);}
+.contact-row:last-child{border-bottom:none;}
+.c-avatar{width:34px;height:34px;border-radius:9px;background:var(--blue-100);color:var(--blue-600);font-weight:700;font-size:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.contact-row .c-name{font-size:12.5px;font-weight:700;}
+.contact-row .c-role{font-size:11px;color:var(--ink-500);}
+.contact-row .c-meta{margin-left:auto;text-align:right;font-size:11px;color:var(--ink-500);}
+
+@media (max-width:1100px){
+  .g4{grid-template-columns:repeat(2,1fr);}
+  .two-col{grid-template-columns:1fr;}
+  .kanban{grid-template-columns:repeat(2,1fr);}
+  .kanban5{grid-template-columns:repeat(2,1fr);}
+}
+@media (max-width:1500px){
+  .kanban5{grid-template-columns:repeat(3,1fr);}
+}
+</style>
+</head>
+<body>
+<button id="sidebarReopenBtn" class="hidden" title="Mostrar menu lateral" style="all:unset;cursor:pointer;position:fixed;top:16px;left:16px;z-index:60;width:38px;height:38px;border-radius:10px;background:linear-gradient(135deg,#020e63 0%,#0015a3 60%,#01105e 100%);color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(1,15,120,.35);">
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 4l8 8-8 8"/></svg>
+</button>
+<div class="app">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="mark"><img src="data:image/png;base64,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" alt="B3" style="width:24px;height:auto;display:block;"></div>
+      <div class="name">Portal Vendor</div>
+      <button id="sidebarToggleBtn" title="Recolher menu lateral" style="all:unset;cursor:pointer;margin-left:auto;width:26px;height:26px;border-radius:7px;display:flex;align-items:center;justify-content:center;color:#c6cde0;flex-shrink:0;">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M15 4L7 12l8 8"/></svg>
+      </button>
+    </div>
+    <nav class="nav" id="nav">
+      <button data-page="inicio" class="active"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg>Início</button>
+      <button data-page="projetos"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/></svg>Projetos</button>
+      <button data-page="processos"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>Processos B3</button>
+      <button data-page="acompanhamento"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19V6a2 2 0 012-2h9l5 5v10a2 2 0 01-2 2H6a2 2 0 01-2-2z"/><path d="M9 13h6M9 17h6"/></svg>Meus chamados</button>
+      <button data-page="conhecimento"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h12a2 2 0 012 2v14l-8-4-8 4V6a2 2 0 012-2z"/></svg>Suporte</button>
+      <button data-page="contatos"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="3.2"/><path d="M2.5 20a6.5 6.5 0 0113 0"/><path d="M16 5a3.2 3.2 0 010 6M22 20a6 6 0 00-5-5.9"/></svg>Contatos Responsáveis</button>
+      <button data-page="documentos"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 3H7a2 2 0 00-2 2v14a2 2 0 002 2h10a2 2 0 002-2V8z"/><path d="M14 3v5h5"/></svg>Documentos</button>
+      <button data-page="historico"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l4 2"/></svg>Histórico de Comunicação</button>
+      <button data-page="relatorios"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V10M11 20V4M18 20v-7"/></svg>Indicadores</button>
+    </nav>
+    <div class="help-card">
+      <h4>Precisa de ajuda?</h4>
+      <p>Fale com a Central de Relacionamento B3</p>
+      <div class="help-row">☎ +55 (11) 2565-5000</div>
+      <div class="help-row">✉ relacionamento@b3.com.br</div>
+      <button class="help-btn" onclick="openModal('novoChamado')">Abrir chamado</button>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <div class="main">
+    <div class="topbar">
+      <div class="search">
+        <svg class="sic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg>
+        <input id="globalSearch" type="text" placeholder="Buscar processos, chamados, documentos...">
+      </div>
+      <div class="topbar-right">
+        <div class="bell" id="bellBtn" style="position:relative;">🔔<span class="dot" id="bellDot"></span>
+          <div id="notifDropdown" class="dropdown-panel hidden" style="right:0;width:280px;"></div>
+        </div>
+        <div id="helpBtn" style="color:var(--ink-700);cursor:pointer;display:flex;align-items:center;gap:5px;font-size:13px;font-weight:600;">
+          <span>❓</span><span>Ajuda</span>
+        </div>
+        <div class="user-chip" id="userChip" style="position:relative;">
+          <div class="avatar">VS</div>
+          <div>
+            <div class="u-name">Vendor Solutions</div>
+            <div class="u-sub">Vendor</div>
+          </div>
+          <span style="color:var(--ink-500);">▾</span>
+          <div id="userDropdown" class="dropdown-panel hidden" style="right:0;width:200px;"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="content" id="content"></div>
+  </div>
+</div>
+
+<script>
+/* ---------------- MOCK DATA ---------------- */
+const chamados = [
+  {id:"#CH-1245",titulo:"Publicação incompleta de dado",status:"Em validação",cor:"amber",tempo:"Há 2 dias",prioridade:"Alta",sla:"2 dias úteis",categoria:"Publicação",produto:"XPTO",area:"Área Comercial",responsavel:"Tatekawa"},
+  {id:"#CH-1244",titulo:"Correção de Política Comercial",status:"Em andamento",cor:"blue",tempo:"Há 1 dia",prioridade:"Média",sla:"3 dias úteis",categoria:"Comercial",produto:"—",area:"Área Comercial",responsavel:"Tatekawa"},
+  {id:"#CH-1243",titulo:"Dúvida sobre dados de produto",status:"Recebido",cor:"amber",tempo:"Há 3 dias",prioridade:"Baixa",sla:"5 dias úteis",categoria:"Dados de Mercado",produto:"—",area:"Dados de Mercado",responsavel:"Roberto Silva"},
+  {id:"#CH-1242",titulo:"Acesso ao sistema STM",status:"Resolvido",cor:"green",tempo:"Há 5 dias",prioridade:"Média",sla:"—",categoria:"Tecnologia",produto:"STM",area:"Tecnologia",responsavel:"Carla Almeida"},
+  {id:"#CH-1241",titulo:"Inclusão de novo produto",status:"Em andamento",cor:"blue",tempo:"Há 1 dia",prioridade:"Alta",sla:"2 dias úteis",categoria:"Cadastro",produto:"—",area:"Produtos",responsavel:"Tatekawa"},
+  {id:"#CH-1240",titulo:"Atualização de informações",status:"Em validação",cor:"amber",tempo:"Há 4 dias",prioridade:"Média",sla:"3 dias úteis",categoria:"Dados de Mercado",produto:"—",area:"Dados de Mercado",responsavel:"Roberto Silva"},
+  {id:"#CH-1239",titulo:"Divergência de dados",status:"Resolvido",cor:"green",tempo:"Há 6 dias",prioridade:"Baixa",sla:"—",categoria:"Publicação",produto:"XPTO",area:"Publicações",responsavel:"Carla Almeida"},
+];
+
+const documentos = [
+  {nome:"Especificação do produto XPTO.pdf",desc:"Especificações completas do produto XPTO",cat:"Publicação",fonte:"Robô B3",data:"20/05 07:02",tam:"254 KB",ver:"v2.3",validade:"20/08/2024"},
+  {nome:"Dados para publicação_v2.xlsx",desc:"Dados atualizados para publicação",cat:"Dados",fonte:"Robô B3",data:"20/05 07:02",tam:"180 KB",ver:"v2.0",validade:"20/08/2024"},
+  {nome:"Validação inicial B3.pdf",desc:"Checklist de validação inicial",cat:"Validação",fonte:"Robô B3",data:"20/05 07:02",tam:"312 KB",ver:"v1.8",validade:"19/08/2024"},
+  {nome:"Política Comercial - Diretrizes.pdf",desc:"Diretrizes e regras comerciais atualizadas",cat:"Comercial",fonte:"Robô B3",data:"20/05 07:02",tam:"1.2 MB",ver:"v3.1",validade:"20/11/2024"},
+  {nome:"Contrato de Prestação de Serviços.docx",desc:"Contrato assinado",cat:"Contrato",fonte:"Enviado pelo vendor",data:"18/05 15:34",tam:"598 KB",ver:"v1.0",validade:"20/05/2025"},
+  {nome:"Evidência_ajuste_v1.png",desc:"Evidência do ajuste realizado",cat:"Evidência",fonte:"Robô B3",data:"17/05 07:01",tam:"1.2 MB",ver:"v1.0",validade:"—"},
+  {nome:"Relatório de Dados - Consolidado.xlsx",desc:"Relatório consolidado dos dados",cat:"Relatório",fonte:"Robô B3",data:"16/05 07:03",tam:"420 KB",ver:"v1.6",validade:"16/08/2024"},
+  {nome:"Comprovante de Publicação.pdf",desc:"Comprovante de publicação no sistema",cat:"Publicação",fonte:"Robô B3",data:"15/05 07:02",tam:"220 KB",ver:"v1.4",validade:"15/07/2024"},
+  {nome:"Integração_API_XPTO.json",desc:"Payload de integração via API para o produto XPTO",cat:"Integração",fonte:"Robô B3",data:"20/05 07:04",tam:"48 KB",ver:"v1.2",validade:"20/08/2024"},
+];
+
+const processos = [
+  {nome:"Política Comercial",resp:"Tatekawa",area:"Área Comercial",tag:"Processo Principal",sla:"3 dias úteis",tel:"+55 (11) 2565-5000",mail:"comercial@b3.com.br",descricao:"Confira aqui o funcionamento da política comercial para clientes B3."},
+  {nome:"Publicação de Informações",resp:"Corporate Actions",area:"Publicações",tag:null,sla:"2 dias úteis",tel:"+55 (11) 2565-5010",mail:"publicacoes@b3.com.br",descricao:"Confira aqui o funcionamento da publicação de informações para clientes B3."},
+  {nome:"Cadastro de Produtos",resp:"Produtos",area:"Produtos",tag:null,sla:"4 dias úteis",tel:"+55 (11) 2565-5020",mail:"produtos@b3.com.br",descricao:"Confira aqui o funcionamento do cadastro de produtos para clientes B3."},
+  {nome:"Atualização de Dados",resp:"Dados de Mercado",area:"Dados de Mercado",tag:null,sla:"3 dias úteis",tel:"+55 (11) 2565-5022",mail:"dados@b3.com.br",descricao:"Confira aqui o funcionamento da atualização de dados para clientes B3."},
+  {nome:"Acesso a Sistemas",resp:"Tecnologia",area:"Tecnologia",tag:null,sla:"1 dia útil",tel:"+55 (11) 2565-5030",mail:"tecnologia@b3.com.br",descricao:"Confira aqui o funcionamento do acesso a sistemas para clientes B3."},
+];
+
+const contatos = [
+  {nome:"Tatekawa",area:"Área Comercial",tel:"+55 (11) 2565-5000",mail:"comercial@b3.com.br",grupo:"Geral"},
+  {nome:"Carla Almeida",area:"Publicações",tel:"+55 (11) 2565-5011",mail:"publicacoes@b3.com.br",grupo:"Geral"},
+  {nome:"Roberto Silva",area:"Dados de Mercado",tel:"+55 (11) 2565-5022",mail:"dados@b3.com.br",grupo:"Geral"},
+  {nome:"Fernando Prado",area:"Produto: Renda Fixa",tel:"+55 (11) 2565-5101",mail:"rendafixa@b3.com.br",grupo:"Produtos"},
+  {nome:"Juliana Matos",area:"Produto: Renda Variável",tel:"+55 (11) 2565-5102",mail:"rendavariavel@b3.com.br",grupo:"Produtos"},
+  {nome:"Eduardo Nogueira",area:"Produto: Derivativos",tel:"+55 (11) 2565-5103",mail:"derivativos@b3.com.br",grupo:"Produtos"},
+  {nome:"Patrícia Lemos",area:"Produto: Outros Dados",tel:"+55 (11) 2565-5104",mail:"outrosdados@b3.com.br",grupo:"Produtos"},
+];
+
+const projetos = [
+  {id:"PRJ-2024-0012",nome:"Publicação de novo produto XPTO",area:"Publicações",tipo:"Publicação",progresso:65,status:"Em andamento",cor:"blue",sla:"2 dias restantes",pendencia:"Aguardando contato com vendor XPTO para validar dados finais"},
+  {id:"PRJ-2024-0008",nome:"Atualização de Política Comercial",area:"Comercial",tipo:"Atualização",progresso:40,status:"Em andamento",cor:"blue",sla:"1 dia restante",pendencia:"Esperando contato do Product Owner para priorização"},
+  {id:"PRJ-2024-0005",nome:"Integração de Dados de Mercado",area:"Dados de Mercado",tipo:"Integração",progresso:80,status:"Em validação",cor:"amber",sla:"3 dias restantes",pendencia:"Aguardando validação técnica da área de Dados de Mercado"},
+  {id:"PRJ-2024-0001",nome:"Cadastro de instrumento financeiro",area:"Produtos",tipo:"Cadastro",progresso:100,status:"Concluído",cor:"green",sla:"Concluído",pendencia:"Nenhuma pendência — projeto finalizado"},
+];
+
+let state = { page:"inicio", processoAtivo:0, chamadoAtivo:0, docTab:"salvos", relTab:"geral" };
+
+/* ---------------- HELPERS ---------------- */
+function tagClass(cor){ return "tag tag-"+cor; }
+function el(html){ const d=document.createElement('div'); d.innerHTML=html.trim(); return d.firstChild; }
+
+/* ---------------- PAGE: INÍCIO (Dashboard) ---------------- */
+function pageInicio(){
+  const p = processos[state.processoAtivo];
+  return `
+  <div class="page-head"><h1>Dashboard</h1></div>
+
+  <div class="grid g4" style="margin-bottom:18px;">
+    <div class="card kpi">
+      <div class="k-label">Meus Chamados</div>
+      <div style="display:flex;gap:18px;">
+        <div><div class="k-value">12</div><div class="k-sub" style="color:var(--ink-500);">Abertos</div></div>
+        <div><div class="k-value">8</div><div class="k-sub" style="color:var(--ink-500);">Em andamento</div></div>
+      </div>
+    </div>
+    <div class="card kpi">
+      <div class="k-label">SLA Médio</div>
+      <div class="k-value">2,3 <span style="font-size:14px;font-weight:600;color:var(--ink-500);">dias</span></div>
+      <div class="k-sub up">▲ 8% melhor que a meta</div>
+    </div>
+    <div class="card kpi">
+      <div class="k-label">Pendências Críticas</div>
+      <div class="k-value warn">4</div>
+      <div class="k-sub"><a class="link" onclick="go('acompanhamento')">ver detalhes →</a></div>
+    </div>
+    <div class="card kpi">
+      <div class="k-label">Resolvidos (mês)</div>
+      <div class="k-value ok">45</div>
+      <div class="k-sub ok">▲ 100% no prazo</div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-bottom:18px;">
+    <div class="section-title"><h3>🗂️ Projetos</h3></div>
+    <div class="kanban" id="kanbanBoard"></div>
+    <p style="font-size:11.5px;color:var(--ink-500);margin:12px 0 0;">Arraste os cartões entre as colunas, use ✏️ para editar e "+ Novo card" para criar um item.</p>
+  </div>
+
+  <div class="two-col" style="margin-bottom:18px;">
+    <div class="card">
+      <div class="section-title"><h3>Processos B3</h3><a class="link" onclick="go('processos')">Ver todos</a></div>
+      <div style="display:grid;grid-template-columns:1fr 1.6fr;gap:16px;">
+        <div class="proc-list">
+          ${processos.map((pr,i)=>`
+            <div class="proc-item ${i===state.processoAtivo?'active':''}" onclick="selectProcesso(${i})">
+              <div class="proc-ic">📁</div>
+              <div><div class="p-name">${pr.nome}</div><div class="p-sub">${pr.resp}</div></div>
+            </div>`).join('')}
+        </div>
+        <div>
+          <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px;">
+            <strong style="font-size:15px;">${p.nome}</strong>
+            ${p.tag?`<span class="tag tag-blue">${p.tag}</span>`:''}
+          </div>
+          <p style="font-size:12.5px;color:var(--ink-500);margin:0 0 12px;">${p.descricao}</p>
+          <div class="kv-grid">
+            <div><div class="k">Responsável</div><div class="v">${p.resp}</div></div>
+            <div><div class="k">SLA</div><div class="v">${p.sla}</div></div>
+            <div><div class="k">Telefone</div><div class="v">${p.tel}</div></div>
+            <div><div class="k">E-mail</div><div class="v" style="color:var(--blue-600);">${p.mail}</div></div>
+          </div>
+          <div class="flow">
+            ${['Vendor','B3','Validação','Publicação','Confirmação'].map((s,i)=>`
+              <div class="flow-step"><div class="flow-line"></div><div class="flow-circle ${i<2?'done':i===2?'current':''}">${i+1}</div><span>${s}</span></div>`).join('')}
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="section-title"><h3>Contatos Responsáveis</h3><a class="link" onclick="go('contatos')">Ver todos</a></div>
+      ${contatos.filter(c=>c.grupo==='Geral').map(c=>`
+        <div class="contact-row">
+          <div class="c-avatar">${c.nome.split(' ').map(w=>w[0]).slice(0,2).join('')}</div>
+          <div><div class="c-name">${c.nome}</div><div class="c-role">${c.area}</div></div>
+          <div class="c-meta">${c.tel}<br><span style="color:var(--blue-600);">${c.mail}</span></div>
+        </div>`).join('')}
+    </div>
+  </div>
+  `;
+}
+
+function selectProcesso(i){ state.processoAtivo=i; render(); }
+
+const kanbanData = {
+  "Backlog":[{t:"Atualizar política comercial",s:"Política Comercial",c:"blue"},{t:"Revisar dados de cadastro",s:"Cadastro de Produtos",c:"blue"}],
+  "Em Andamento":[{t:"Publicação de produto XPTO",s:"Publicações",c:"amber"},{t:"Validação de informações",s:"Atualização de Dados",c:"amber"}],
+  "Em validação":[{t:"Aprovação comercial",s:"Política Comercial",c:"red"},{t:"Validação regulatória",s:"Publicações",c:"red"}],
+  "Concluído":[{t:"Correção de publicação",s:"Publicações",c:"green"},{t:"Atualização documental",s:"Dados de Mercado",c:"green"}]
+};
+const DASH_COL_EMOJI = {"Backlog":"📋","Em Andamento":"🚧","Em validação":"⏳","Concluído":"✅"};
+const DASH_COL_COLOR = {"Backlog":"blue","Em Andamento":"amber","Em validação":"red","Concluído":"green"};
+
+function renderKanban(){
+  const board=document.getElementById('kanbanBoard');
+  if(!board) return;
+  board.innerHTML='';
+  Object.entries(kanbanData).forEach(([col,items])=>{
+    const colEl=el(`<div class="kcol" data-col="${col}"><div class="kcol-head"><span>${DASH_COL_EMOJI[col]||''} ${col}</span><span class="count">${items.length}</span></div></div>`);
+    items.forEach((it,idx)=>{
+      const card=el(`
+        <div class="kcard" draggable="true" style="cursor:grab;">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:6px;">
+            <div class="t">${it.t}</div>
+            <button class="icon-btn" title="Editar" style="width:22px;height:22px;flex-shrink:0;">✏️</button>
+          </div>
+          <div class="s"><span class="kdot" style="background:var(--${it.c}-500,var(--${it.c}-600))"></span>${it.s}</div>
+        </div>`);
+      card.addEventListener('dragstart',e=>{ e.dataTransfer.setData('text/plain', JSON.stringify({col,t:it.t})); card.style.opacity='.5'; });
+      card.addEventListener('dragend',()=>{ card.style.opacity='1'; });
+      card.querySelector('.icon-btn').addEventListener('click', e=>{ e.stopPropagation(); openDashCardModal(col, idx); });
+      colEl.appendChild(card);
+    });
+    if(items.length===0){
+      colEl.appendChild(el(`<p style="font-size:11.5px;color:var(--ink-500);padding:6px 2px;">Nenhum item nessa etapa.</p>`));
+    }
+    const addBtn = el(`<button style="all:unset;cursor:pointer;display:block;width:100%;text-align:center;font-size:12px;font-weight:700;color:var(--blue-600);padding:8px;border-radius:8px;border:1.5px dashed var(--blue-500);margin-top:4px;">+ Novo card</button>`);
+    addBtn.addEventListener('click', ()=>openDashCardModal(col, null));
+    colEl.appendChild(addBtn);
+    colEl.addEventListener('dragover',e=>e.preventDefault());
+    colEl.addEventListener('drop',e=>{
+      e.preventDefault();
+      const data=JSON.parse(e.dataTransfer.getData('text/plain'));
+      const fromArr=kanbanData[data.col];
+      const idx=fromArr.findIndex(x=>x.t===data.t);
+      if(idx>-1 && data.col!==col){
+        const [moved]=fromArr.splice(idx,1);
+        moved.c = DASH_COL_COLOR[col];
+        kanbanData[col].push(moved);
+        renderKanban();
+      }
+    });
+    board.appendChild(colEl);
+  });
+}
+
+function openDashCardModal(col, idx){
+  const existing = idx!==null ? kanbanData[col][idx] : null;
+  const title = existing ? "Editar item" : "Novo card";
+  const cols = Object.keys(kanbanData);
+  const body = `
+    <div style="display:flex;flex-direction:column;gap:12px;">
+      <div>
+        <label style="font-size:11.5px;font-weight:700;color:var(--ink-500);display:block;margin-bottom:6px;">Título</label>
+        <input id="dc-titulo" type="text" value="${existing?existing.t.replace(/"/g,'&quot;'):''}" placeholder="Ex.: Validação de cadastro" style="width:100%;padding:10px 12px;border-radius:9px;border:1px solid var(--line);font-size:13px;font-family:var(--font);">
+      </div>
+      <div>
+        <label style="font-size:11.5px;font-weight:700;color:var(--ink-500);display:block;margin-bottom:6px;">Processo / área</label>
+        <input id="dc-sub" type="text" value="${existing?existing.s.replace(/"/g,'&quot;'):''}" placeholder="Ex.: Cadastro de Produtos" style="width:100%;padding:10px 12px;border-radius:9px;border:1px solid var(--line);font-size:13px;font-family:var(--font);">
+      </div>
+      <div>
+        <label style="font-size:11.5px;font-weight:700;color:var(--ink-500);display:block;margin-bottom:6px;">Coluna</label>
+        <select id="dc-col" style="width:100%;padding:10px 12px;border-radius:9px;border:1px solid var(--line);font-size:13px;font-family:var(--font);font-weight:500;">
+          ${cols.map(c=>`<option ${col===c?'selected':''}>${c}</option>`).join('')}
+        </select>
+      </div>
+      <p id="dc-erro" class="hidden" style="color:var(--red-500);font-size:12px;margin:0;">Preencha o título antes de salvar.</p>
+      <div style="display:flex;gap:10px;margin-top:2px;">
+        <button class="btn-primary" onclick="salvarDashCard('${col}', ${idx===null?'null':idx})">${existing?'Salvar alterações':'Criar card'}</button>
+        <button class="btn-outline" onclick="this.closest('div[style*=fixed]').remove()">Cancelar</button>
+      </div>
+    </div>`;
+  const overlay = el(`<div style="position:fixed;inset:0;background:rgba(11,21,38,.5);display:flex;align-items:center;justify-content:center;z-index:50;" onclick="if(event.target===this)this.remove()">
+    <div style="background:#fff;border-radius:14px;padding:22px 24px;width:420px;max-width:90vw;box-shadow:0 20px 60px rgba(0,0,0,.25);">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;"><strong style="font-size:15px;">${title}</strong><span style="cursor:pointer;color:var(--ink-500);" onclick="this.closest('div[style*=fixed]').remove()">✕</span></div>
+      ${body}
+    </div>
+  </div>`);
+  document.body.appendChild(overlay);
+  setTimeout(()=>document.getElementById('dc-titulo')?.focus(), 30);
+}
+
+function salvarDashCard(origCol, origIdx){
+  const titulo = document.getElementById('dc-titulo').value.trim();
+  const sub = document.getElementById('dc-sub').value.trim() || "Geral";
+  const novaCol = document.getElementById('dc-col').value;
+  if(!titulo){
+    document.getElementById('dc-erro').classList.remove('hidden');
+    return;
+  }
+  if(origIdx===null){
+    kanbanData[novaCol].push({t:titulo, s:sub, c:DASH_COL_COLOR[novaCol]});
+  } else {
+    const item = kanbanData[origCol][origIdx];
+    if(novaCol===origCol){
+      item.t=titulo; item.s=sub;
+    } else {
+      kanbanData[origCol].splice(origIdx,1);
+      kanbanData[novaCol].push({t:titulo, s:sub, c:DASH_COL_COLOR[novaCol]});
+    }
+  }
+  document.querySelector('div[style*="position:fixed"]')?.remove();
+  renderKanban();
+}
+
+/* ---------------- PAGE: PROCESSOS ---------------- */
+function pageProcessos(){
+  const p = processos[state.processoAtivo];
+  return `
+  <div class="page-head"><h1>Processos B3</h1><p>Fluxos e responsáveis por cada processo com a B3.</p></div>
+  <div class="two-col">
+    <div class="card">
+      <div class="proc-list">
+        ${processos.map((pr,i)=>`
+          <div class="proc-item ${i===state.processoAtivo?'active':''}" onclick="selectProcesso(${i})">
+            <div class="proc-ic">📁</div>
+            <div><div class="p-name">${pr.nome}</div><div class="p-sub">${pr.resp} · ${pr.area}</div></div>
+          </div>`).join('')}
+      </div>
+    </div>
+    <div class="card">
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px;">
+        <strong style="font-size:16px;">${p.nome}</strong>${p.tag?`<span class="tag tag-blue">${p.tag}</span>`:''}
+      </div>
+      <p style="font-size:12.5px;color:var(--ink-500);margin:0 0 14px;">${p.descricao}</p>
+      <div class="kv-grid" style="margin-bottom:16px;">
+        <div><div class="k">SLA</div><div class="v">${p.sla}</div></div>
+        <div><div class="k">Telefone</div><div class="v">${p.tel}</div></div>
+        <div><div class="k">E-mail</div><div class="v" style="color:var(--blue-600);">${p.mail}</div></div>
+      </div>
+      <div class="section-title"><h3 style="font-size:13px;">Documentos necessários</h3></div>
+      <div class="checklist">
+        <div class="check-row"><div class="box on"></div>Formulário Comercial<span class="req-tag">Obrigatório</span></div>
+        <div class="check-row"><div class="box on"></div>Aprovações<span class="req-tag">Obrigatório</span></div>
+        <div class="check-row"><div class="box"></div>Evidências / Suportes<span class="req-tag">Quando aplicável</span></div>
+      </div>
+    </div>
+  </div>
+  `;
+}
+
+/* ---------------- PAGE: ACOMPANHAMENTO ---------------- */
+function pageAcompanhamento(){
+  const c = chamados[state.chamadoAtivo];
+  return `
+  <div class="page-head"><h1>🎫 Meus Chamados</h1><p>Visualize o andamento e todo o histórico do seu chamado.</p></div>
+  <div class="filters">
+    <input class="fake-input grow" placeholder="Buscar chamados..." oninput="filterChamados(this.value)">
+    <select onchange="filterStatus(this.value)">
+      <option value="">Todos os status</option>
+      <option>Recebido</option><option>Em andamento</option><option>Em validação</option><option>Resolvido</option>
+    </select>
+  </div>
+  <div class="two-col">
+    <div class="card" style="padding:10px;">
+      <div id="chamadosList"></div>
+    </div>
+    <div class="card" id="chamadoDetail"></div>
+  </div>
+  `;
+}
+function renderChamadosList(filterText='', filterStat=''){
+  const list=document.getElementById('chamadosList');
+  if(!list) return;
+  const filtered = chamados.filter(c=>
+    (!filterText || (c.titulo+c.id).toLowerCase().includes(filterText.toLowerCase())) &&
+    (!filterStat || c.status===filterStat));
+  list.innerHTML = filtered.map((c)=>{
+    const realIdx = chamados.indexOf(c);
+    return `
+    <div class="proc-item ${realIdx===state.chamadoAtivo?'active':''}" onclick="selectChamado(${realIdx})" style="align-items:flex-start;">
+      <div style="width:100%;">
+        <div style="display:flex;justify-content:space-between;"><span class="p-name">${c.id}</span><span class="tag ${tagClass(c.cor)}">${c.status}</span></div>
+        <div class="p-sub" style="margin-top:2px;">${c.titulo}</div>
+        <div class="p-sub" style="margin-top:2px;">${c.tempo}</div>
+      </div>
+    </div>`;
+  }).join('') || `<p style="padding:14px;color:var(--ink-500);font-size:13px;">Nenhum chamado encontrado.</p>`;
+}
+function filterChamados(v){ renderChamadosList(v); }
+function filterStatus(v){ renderChamadosList(document.querySelector('#content .fake-input')?.value||'', v); }
+function selectChamado(i){ state.chamadoAtivo=i; renderChamadosList(); renderChamadoDetail(); }
+function enviarPorEmail(chamadoId){
+  const c = chamados.find(x=>x.id===chamadoId);
+  if(!c) return;
+  alert("E-mail com o resumo do chamado "+c.id+" (\""+c.titulo+"\") foi enviado para o cliente.");
+}
+function renderChamadoDetail(){
+  const box=document.getElementById('chamadoDetail');
+  if(!box) return;
+  const c=chamados[state.chamadoAtivo];
+  const tl = [
+    {ic:"👤",cls:"",who:"João da Silva (Vendor Solutions)",when:"20/05 10:32",msg:"Identificamos que a publicação do dado do produto foi realizada de forma incompleta. Seguem os detalhes e evidências do problema.",attach:"dados_produto.xlsx"},
+    {ic:"✓",cls:"g",who:c.responsavel+" ("+c.area+")",when:"20/05 10:45",msg:"Recebemos sua solicitação e já estamos analisando as informações. Em breve retornaremos com um posicionamento."},
+    {ic:"⏳",cls:"a",who:c.responsavel+" ("+c.area+")",when:"21/05 11:05",msg:"Aguardando retorno da área responsável pelo envio dos dados completos para prosseguirmos com a correção."},
+  ];
+  box.innerHTML = `
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:4px;">
+      <span class="tag ${tagClass(c.cor)}">${c.status}</span>
+      <strong style="font-size:15px;">${c.id}</strong>
+    </div>
+    <div style="font-size:15px;font-weight:700;margin-bottom:14px;">${c.titulo}</div>
+    <div class="kv-grid" style="margin-bottom:18px;">
+      <div><div class="k">Prioridade</div><div class="v">${c.prioridade}</div></div>
+      <div><div class="k">SLA</div><div class="v">${c.sla}</div></div>
+      <div><div class="k">Categoria</div><div class="v">${c.categoria}</div></div>
+      <div><div class="k">Responsável</div><div class="v">${c.responsavel}</div></div>
+    </div>
+    <div class="section-title"><h3 style="font-size:13px;">Linha do tempo</h3></div>
+    <div class="timeline">
+      ${tl.map(t=>`
+        <div class="tl-item">
+          <div class="tl-dot ${t.cls}">${t.ic}</div>
+          <div class="tl-body">
+            <div class="who">${t.who}</div>
+            <div class="when">${t.when}</div>
+            <div class="msg">${t.msg}${t.attach?`<div class="attach">📎 ${t.attach}</div>`:''}</div>
+          </div>
+        </div>`).join('')}
+    </div>
+    <div style="display:flex;gap:10px;margin-top:6px;">
+      <button class="btn-blue" onclick="openModal('comentario')">💬 Adicionar comentário</button>
+      <button class="btn-blue" onclick="enviarPorEmail('${c.id}')">📧 Enviar por e-mail</button>
+    </div>
+  `;
+}
+
+/* ---------------- PAGE: DOCUMENTOS ---------------- */
+function pageDocumentos(){
+  return `
+  <div class="page-head page-head-row">
+    <div><h1>Documentos</h1><p>Todos os documentos periódicos salvos automaticamente pelo robô e os documentos enviados.</p></div>
+  </div>
+  <div class="card" style="margin-bottom:18px;">
+    <div style="display:flex;align-items:center;gap:14px;">
+      <div style="font-size:26px;">🤖</div>
+      <div style="flex:1;">
+        <div style="display:flex;align-items:center;gap:8px;"><strong>Robô de Documentos B3</strong><span class="tag tag-green">Ativo</span></div>
+        <p style="font-size:12.5px;color:var(--ink-500);margin:4px 0 0;">Todos os dias às 07:00, o robô verifica, coleta e salva automaticamente os documentos obrigatórios.</p>
+      </div>
+      <div style="text-align:right;font-size:12px;color:var(--ink-500);">Última execução<br><strong style="color:var(--ink-900);">Hoje, 07:02 · 28 docs</strong></div>
+    </div>
+  </div>
+  <div class="pill-tabs" style="margin-bottom:16px;">
+    <button class="active" onclick="setDocTab('salvos',this)">Documentos salvos</button>
+    <button onclick="setDocTab('enviados',this)">Enviados pelo vendor</button>
+    <button onclick="setDocTab('compartilhados',this)">Compartilhados comigo</button>
+  </div>
+  <div class="filters">
+    <input class="fake-input grow" placeholder="Buscar documentos..." oninput="renderDocTable(this.value)">
+    <select id="catFilter" onchange="renderDocTable(document.querySelector('#content .fake-input').value)">
+      <option value="">Todas as categorias</option>
+      ${[...new Set(documentos.map(d=>d.cat))].map(c=>`<option>${c}</option>`).join('')}
+    </select>
+  </div>
+  <div class="card" style="padding:0;">
+    <table>
+      <thead><tr><th>Documento</th><th>Categoria</th><th>Fonte</th><th>Data</th><th>Versão</th><th>Ações</th></tr></thead>
+      <tbody id="docTableBody"></tbody>
+    </table>
+  </div>
+  `;
+}
+function setDocTab(tab, btn){
+  state.docTab=tab;
+  document.querySelectorAll('.pill-tabs button').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  renderDocTable();
+}
+function docTypeInfo(nome){
+  const ext = nome.split('.').pop().toLowerCase();
+  if(ext==='pdf') return {cls:'doc-ic-pdf', label:'PDF'};
+  if(ext==='xlsx'||ext==='xls'||ext==='csv') return {cls:'doc-ic-xls', label: ext==='csv'?'CSV':'XLS'};
+  if(ext==='docx'||ext==='doc') return {cls:'doc-ic-docx', label:'DOC'};
+  if(ext==='png'||ext==='jpg'||ext==='jpeg'||ext==='gif') return {cls:'doc-ic-png', label: ext.toUpperCase()};
+  if(ext==='json'||ext==='api'||ext==='xml') return {cls:'doc-ic-api', label:'API'};
+  return {cls:'doc-ic-api', label: ext.toUpperCase().slice(0,3)};
+}
+function renderDocTable(search=''){
+  const body=document.getElementById('docTableBody');
+  if(!body) return;
+  const cat=document.getElementById('catFilter')?.value||'';
+  let rows = documentos.filter(d=> (!search || d.nome.toLowerCase().includes(search.toLowerCase())) && (!cat||d.cat===cat));
+  if(state.docTab==='enviados') rows = rows.filter(d=>d.fonte==='Enviado pelo vendor');
+  body.innerHTML = rows.map(d=>`
+    <tr onclick="openModal('doc','${d.nome.replace(/'/g,"")}')">
+      <td><div class="doc-name"><div class="doc-ic ${docTypeInfo(d.nome).cls}">${docTypeInfo(d.nome).label}</div><div><div>${d.nome}</div><div style="font-size:11px;font-weight:500;color:var(--ink-500);">${d.desc}</div></div></div></td>
+      <td><span class="tag tag-blue">${d.cat}</span></td>
+      <td>${d.fonte}</td>
+      <td>${d.data}<div style="font-size:11px;color:var(--ink-500);">${d.tam}</div></td>
+      <td>${d.ver}</td>
+      <td><button class="icon-btn" title="Baixar" onclick="event.stopPropagation()">⬇</button><button class="icon-btn" title="Mais" onclick="event.stopPropagation()">⋯</button></td>
+    </tr>`).join('') || `<tr><td colspan="6" style="text-align:center;color:var(--ink-500);padding:24px;">Nenhum documento encontrado.</td></tr>`;
+}
+
+/* ---------------- PAGE: PROJETOS ---------------- */
+function pageProjetos(){
+  return `
+  <div class="page-head page-head-row">
+    <div><h1>Projetos</h1><p>Acompanhe o desenvolvimento dos projetos entre Vendors e B3.</p></div>
+    <button class="btn-outline" onclick="alert('Exportando relatório de projetos...')">⬇ Exportar relatório</button>
+  </div>
+  <div class="grid g4" style="margin-bottom:18px;">
+    <div class="card kpi"><div class="k-label">Projetos ativos</div><div class="k-value">14</div><div class="k-sub up">+2 este mês</div></div>
+    <div class="card kpi"><div class="k-label">Em andamento</div><div class="k-value">8</div><div class="k-sub" style="color:var(--ink-500);">57% do total</div></div>
+    <div class="card kpi"><div class="k-label">Em validação</div><div class="k-value warn">4</div><div class="k-sub" style="color:var(--ink-500);">29% do total</div></div>
+    <div class="card kpi"><div class="k-label">Concluídos (mês)</div><div class="k-value ok">6</div><div class="k-sub up">+20% vs mês anterior</div></div>
+  </div>
+
+  <div class="card" style="margin-bottom:18px;">
+    <div class="section-title"><h3>Pendências por projeto (Kanban)</h3></div>
+    <p style="font-size:12.5px;color:var(--ink-500);margin:-6px 0 16px;">O que precisa acontecer para cada projeto avançar. Arraste os cards entre colunas, ou use ✏️ para editar e "+ Novo card" para criar um projeto.</p>
+    <div class="kanban kanban4" id="projetosKanban" style="align-items:start;"></div>
+  </div>
+
+  <div class="card" style="padding:0;">
+    <table>
+      <thead><tr><th>Projeto</th><th>Área</th><th>Tipo</th><th>Progresso</th><th>Status</th><th>SLA</th><th></th></tr></thead>
+      <tbody id="projetosTableBody"></tbody>
+    </table>
+  </div>
+  `;
+}
+
+const KANBAN_COLS = ["Backlog","Em andamento","Em validação","Concluído"];
+const COL_LABEL = {"Backlog":"Backlog (a fazer)","Em andamento":"Em andamento","Em validação":"Em validação","Concluído":"Concluído"};
+const COL_EMOJI = {"Backlog":"📋","Em andamento":"🚧","Em validação":"⏳","Concluído":"✅"};
+function statusCor(status){
+  if(status==="Backlog") return "grey";
+  if(status==="Em andamento") return "blue";
+  if(status==="Em validação") return "amber";
+  return "green";
+}
+
+function renderProjetosTable(){
+  const body=document.getElementById('projetosTableBody');
+  if(!body) return;
+  body.innerHTML = projetos.map((p)=>{
+    const i = projetos.indexOf(p);
+    return `
+    <tr onclick="openModal('projeto', ${i})">
+      <td><strong>${p.nome}</strong><div style="font-size:11px;color:var(--ink-500);">ID: ${p.id}</div></td>
+      <td>${p.area}</td>
+      <td><span class="tag tag-blue">${p.tipo}</span></td>
+      <td style="width:160px;"><div class="progress"><div style="width:${p.progresso}%;"></div></div><div style="font-size:11px;color:var(--ink-500);margin-top:4px;">${p.progresso}%</div></td>
+      <td><span class="tag ${tagClass(p.cor)}">${COL_LABEL[p.status]||p.status}</span></td>
+      <td>${p.sla}</td>
+      <td style="width:40px;text-align:center;"><button class="icon-btn" title="Ver documentos do projeto" onclick="event.stopPropagation();go('documentos')">📄</button></td>
+    </tr>`;
+  }).join('');
+}
+
+function renderProjetosKanban(){
+  const board=document.getElementById('projetosKanban');
+  if(!board) return;
+  board.innerHTML='';
+  KANBAN_COLS.forEach(colStatus=>{
+    const items = projetos.filter(p=>p.status===colStatus);
+    const colColor = statusCor(colStatus);
+    const colEl = el(`<div class="kcol" style="min-width:0;" data-col="${colStatus}">
+      <div class="kcol-head"><span>${COL_EMOJI[colStatus]} ${COL_LABEL[colStatus]}</span><span class="count">${items.length}</span></div>
+    </div>`);
+    items.forEach(p=>{
+      const card = el(`
+        <div class="kcard" draggable="true" style="cursor:grab;">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:6px;">
+            <div class="t">${p.nome}</div>
+            <button class="icon-btn" title="Editar" style="width:22px;height:22px;flex-shrink:0;">✏️</button>
+          </div>
+          <div class="s" style="margin-bottom:6px;"><span class="kdot" style="background:var(--${colColor}-500,var(--${colColor}-600))"></span>${p.area} · ${p.progresso}%</div>
+          <div style="font-size:11px;color:var(--ink-700);background:var(--paper);border-radius:7px;padding:7px 8px;line-height:1.4;">${p.pendencia}</div>
+        </div>`);
+      card.addEventListener('dragstart', e=>{ e.dataTransfer.setData('text/plain', p.id); card.style.opacity='.5'; });
+      card.addEventListener('dragend', ()=>{ card.style.opacity='1'; });
+      card.querySelector('.icon-btn').addEventListener('click', e=>{ e.stopPropagation(); openProjetoModal(p.id); });
+      card.addEventListener('click', ()=>{ openModal('projeto', projetos.indexOf(p)); });
+      colEl.appendChild(card);
+    });
+    if(items.length===0){
+      colEl.appendChild(el(`<p style="font-size:11.5px;color:var(--ink-500);padding:6px 2px;">Nenhum projeto nessa etapa.</p>`));
+    }
+    const addBtn = el(`<button style="all:unset;cursor:pointer;display:block;width:100%;text-align:center;font-size:12px;font-weight:700;color:var(--blue-600);padding:8px;border-radius:8px;border:1.5px dashed var(--blue-500);margin-top:4px;">+ Novo card</button>`);
+    addBtn.addEventListener('click', ()=>openProjetoModal(null, colStatus));
+    colEl.appendChild(addBtn);
+
+    colEl.addEventListener('dragover', e=>e.preventDefault());
+    colEl.addEventListener('drop', e=>{
+      e.preventDefault();
+      const draggedId = e.dataTransfer.getData('text/plain');
+      const proj = projetos.find(x=>x.id===draggedId);
+      if(proj && proj.status!==colStatus){
+        proj.status = colStatus;
+        proj.cor = statusCor(colStatus);
+        if(colStatus==='Concluído'){ proj.progresso=100; proj.sla='Concluído'; proj.pendencia='Nenhuma pendência — projeto finalizado'; }
+        renderProjetosKanban();
+        renderProjetosTable();
+      }
+    });
+    board.appendChild(colEl);
+  });
+}
+
+function openProjetoModal(existingId, defaultStatus){
+  const existing = existingId ? projetos.find(p=>p.id===existingId) : null;
+  const title = existing ? "Editar projeto" : "Novo card de projeto";
+  const body = `
+    <div style="display:flex;flex-direction:column;gap:12px;">
+      <input type="hidden" id="pj-existing-id" value="${existing?existing.id:''}">
+      <div>
+        <label style="font-size:11.5px;font-weight:700;color:var(--ink-500);display:block;margin-bottom:6px;">Nome do projeto</label>
+        <input id="pj-nome" type="text" value="${existing?existing.nome.replace(/"/g,'&quot;'):''}" placeholder="Ex.: Atualização de cadastro de fundos" style="width:100%;padding:10px 12px;border-radius:9px;border:1px solid var(--line);font-size:13px;font-family:var(--font);">
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+        <div>
+          <label style="font-size:11.5px;font-weight:700;color:var(--ink-500);display:block;margin-bottom:6px;">Área</label>
+          <input id="pj-area" type="text" value="${existing?existing.area.replace(/"/g,'&quot;'):''}" placeholder="Ex.: Publicações" style="width:100%;padding:10px 12px;border-radius:9px;border:1px solid var(--line);font-size:13px;font-family:var(--font);">
+        </div>
+        <div>
+          <label style="font-size:11.5px;font-weight:700;color:var(--ink-500);display:block;margin-bottom:6px;">Tipo</label>
+          <input id="pj-tipo" type="text" value="${existing?existing.tipo.replace(/"/g,'&quot;'):''}" placeholder="Ex.: Cadastro" style="width:100%;padding:10px 12px;border-radius:9px;border:1px solid var(--line);font-size:13px;font-family:var(--font);">
+        </div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+        <div>
+          <label style="font-size:11.5px;font-weight:700;color:var(--ink-500);display:block;margin-bottom:6px;">Progresso (%)</label>
+          <input id="pj-progresso" type="number" min="0" max="100" value="${existing?existing.progresso:0}" style="width:100%;padding:10px 12px;border-radius:9px;border:1px solid var(--line);font-size:13px;font-family:var(--font);">
+        </div>
+        <div>
+          <label style="font-size:11.5px;font-weight:700;color:var(--ink-500);display:block;margin-bottom:6px;">Status</label>
+          <select id="pj-status" style="width:100%;padding:10px 12px;border-radius:9px;border:1px solid var(--line);font-size:13px;font-family:var(--font);font-weight:500;">
+            ${KANBAN_COLS.map(c=>`<option ${((existing?existing.status:defaultStatus)===c)?'selected':''}>${c}</option>`).join('')}
+          </select>
+        </div>
+      </div>
+      <div>
+        <label style="font-size:11.5px;font-weight:700;color:var(--ink-500);display:block;margin-bottom:6px;">SLA</label>
+        <input id="pj-sla" type="text" value="${existing?existing.sla.replace(/"/g,'&quot;'):'A definir'}" style="width:100%;padding:10px 12px;border-radius:9px;border:1px solid var(--line);font-size:13px;font-family:var(--font);">
+      </div>
+      <div>
+        <label style="font-size:11.5px;font-weight:700;color:var(--ink-500);display:block;margin-bottom:6px;">O que falta (pendência)</label>
+        <textarea id="pj-pendencia" rows="3" placeholder="Ex.: Aguardando validação técnica..." style="width:100%;padding:10px 12px;border-radius:9px;border:1px solid var(--line);font-size:13px;font-family:var(--font);resize:vertical;">${existing?existing.pendencia:''}</textarea>
+      </div>
+      <p id="pj-erro" class="hidden" style="color:var(--red-500);font-size:12px;margin:0;">Preencha ao menos o nome do projeto e a área.</p>
+      <div style="display:flex;gap:10px;margin-top:2px;">
+        <button class="btn-primary" onclick="salvarProjeto()">${existing?'Salvar alterações':'Criar card'}</button>
+        <button class="btn-outline" onclick="this.closest('div[style*=fixed]').remove()">Cancelar</button>
+      </div>
+    </div>`;
+  const overlay = el(`<div style="position:fixed;inset:0;background:rgba(11,21,38,.5);display:flex;align-items:center;justify-content:center;z-index:50;" onclick="if(event.target===this)this.remove()">
+    <div style="background:#fff;border-radius:14px;padding:22px 24px;width:460px;max-width:92vw;max-height:88vh;overflow:auto;box-shadow:0 20px 60px rgba(0,0,0,.25);">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;"><strong style="font-size:15px;">${title}</strong><span style="cursor:pointer;color:var(--ink-500);" onclick="this.closest('div[style*=fixed]').remove()">✕</span></div>
+      ${body}
+    </div>
+  </div>`);
+  document.body.appendChild(overlay);
+  setTimeout(()=>document.getElementById('pj-nome')?.focus(), 30);
+}
+
+function salvarProjeto(){
+  const existingId = document.getElementById('pj-existing-id').value;
+  const nome = document.getElementById('pj-nome').value.trim();
+  const area = document.getElementById('pj-area').value.trim();
+  const tipo = document.getElementById('pj-tipo').value.trim() || "Geral";
+  let progresso = parseInt(document.getElementById('pj-progresso').value, 10);
+  if(isNaN(progresso)) progresso = 0;
+  progresso = Math.max(0, Math.min(100, progresso));
+  const status = document.getElementById('pj-status').value;
+  const sla = document.getElementById('pj-sla').value.trim() || "A definir";
+  const pendencia = document.getElementById('pj-pendencia').value.trim() || "Sem pendências registradas.";
+
+  if(!nome || !area){
+    document.getElementById('pj-erro').classList.remove('hidden');
+    return;
+  }
+
+  if(existingId){
+    const proj = projetos.find(p=>p.id===existingId);
+    Object.assign(proj, {nome, area, tipo, progresso, status, cor:statusCor(status), sla, pendencia});
+  } else {
+    const novoId = "PRJ-2024-"+String(1000+projetos.length+1).slice(-4);
+    projetos.push({id:novoId, nome, area, tipo, progresso, status, cor:statusCor(status), sla, pendencia});
+  }
+  document.querySelector('div[style*="position:fixed"]')?.remove();
+  renderProjetosTable();
+  renderProjetosKanban();
+}
+
+/* ---------------- PAGE: INDICADORES ---------------- */
+function pageRelatorios(){
+  return `
+  <div class="page-head page-head-row">
+    <div><h1>Indicadores</h1><p>Acompanhe indicadores, desempenho e insights da sua relação com a B3.</p></div>
+    <button class="btn-outline" onclick="alert('Exportando relatório...')">⬇ Exportar relatório</button>
+  </div>
+  <div class="grid g6" style="margin-bottom:18px;">
+    <div class="card kpi"><div class="k-label">Chamados</div><div class="k-value">128</div><div class="k-sub down">▼ 12%</div></div>
+    <div class="card kpi"><div class="k-label">SLA médio</div><div class="k-value">2,1<span style="font-size:12px;"> dias</span></div><div class="k-sub up">▲ 8%</div></div>
+    <div class="card kpi"><div class="k-label">No prazo</div><div class="k-value">92%</div><div class="k-sub up">▲ 2p.p.</div></div>
+    <div class="card kpi"><div class="k-label">Projetos ativos</div><div class="k-value">14</div><div class="k-sub" style="color:var(--ink-500);">+1 novo</div></div>
+    <div class="card kpi"><div class="k-label">Documentos</div><div class="k-value">356</div><div class="k-sub up">▲ 23%</div></div>
+    <div class="card kpi"><div class="k-label">Pendências</div><div class="k-value warn">3</div><div class="k-sub" style="color:var(--ink-500);">▼ 1</div></div>
+  </div>
+
+  <div class="two-col" style="margin-bottom:18px;">
+    <div class="card" style="display:flex;flex-direction:column;">
+      <div class="section-title"><h3>Distribuição de chamados por status</h3></div>
+      <div class="donut-wrap" style="flex:1;align-items:center;">
+        <svg width="150" height="150" viewBox="0 0 42 42">
+          <circle cx="21" cy="21" r="15.9" fill="transparent" stroke="#e6e9f0" stroke-width="5"></circle>
+          <circle cx="21" cy="21" r="15.9" fill="transparent" stroke="#3b6ce0" stroke-width="5" stroke-dasharray="9 91" stroke-dashoffset="25"></circle>
+          <circle cx="21" cy="21" r="15.9" fill="transparent" stroke="#e8912a" stroke-width="5" stroke-dasharray="36 64" stroke-dashoffset="16"></circle>
+          <circle cx="21" cy="21" r="15.9" fill="transparent" stroke="#dd4b4b" stroke-width="5" stroke-dasharray="22 78" stroke-dashoffset="-20"></circle>
+          <circle cx="21" cy="21" r="15.9" fill="transparent" stroke="#1e9e6b" stroke-width="5" stroke-dasharray="33 67" stroke-dashoffset="-42"></circle>
+          <text x="21" y="20" text-anchor="middle" font-size="6.5" font-weight="800" fill="#101828">128</text>
+          <text x="21" y="26" text-anchor="middle" font-size="3.4" fill="#6b7488">Total</text>
+        </svg>
+        <div class="legend">
+          <div class="row"><span class="sw" style="background:#3b6ce0;"></span>Abertos — 12 (9%)</div>
+          <div class="row"><span class="sw" style="background:#e8912a;"></span>Em andamento — 46 (36%)</div>
+          <div class="row"><span class="sw" style="background:#dd4b4b;"></span>Em validação — 28 (22%)</div>
+          <div class="row"><span class="sw" style="background:#1e9e6b;"></span>Resolvidos — 42 (33%)</div>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="section-title"><h3>Insights para você</h3></div>
+      <div class="insight-row"><div class="insight-ic">📈</div><p>O tempo médio de resposta melhorou 18%. Seu SLA médio caiu de 2,6 para 2,1 dias.</p></div>
+      <div class="insight-row"><div class="insight-ic">⏱</div><p>A maioria dos atrasos ocorre na etapa "Em validação" — 28 chamados aguardam ação há mais de 3 dias.</p></div>
+      <div class="insight-row"><div class="insight-ic">📄</div><p>3 documentos críticos obrigatórios ainda não foram enviados pelo vendor.</p></div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-bottom:18px;">
+    <div class="section-title"><h3>Evolução de chamados (últimos 6 meses)</h3></div>
+    <div class="bar-chart">
+      ${[
+        {m:'Fev',a:28,r:22},{m:'Mar',a:34,r:30},{m:'Abr',a:22,r:38},{m:'Mai',a:40,r:42},{m:'Jun',a:31,r:36},{m:'Jul',a:24,r:45}
+      ].map(d=>`
+        <div class="bcol">
+          <div style="display:flex;gap:3px;align-items:flex-end;height:100px;width:100%;">
+            <div class="b" style="height:${d.a*2}px;background:#c9d9f7;flex:1;"></div>
+            <div class="b" style="height:${d.r*2}px;background:#3b6ce0;flex:1;"></div>
+          </div>
+          <div class="lbl">${d.m}</div>
+        </div>`).join('')}
+    </div>
+    <div style="display:flex;gap:16px;margin-top:10px;font-size:11.5px;color:var(--ink-500);">
+      <div><span class="sw" style="display:inline-block;width:8px;height:8px;border-radius:2px;background:#c9d9f7;margin-right:5px;"></span>Abertos</div>
+      <div><span class="sw" style="display:inline-block;width:8px;height:8px;border-radius:2px;background:#3b6ce0;margin-right:5px;"></span>Resolvidos</div>
+    </div>
+  </div>
+
+  <div class="two-col">
+    <div class="card">
+      <div class="section-title"><h3>Relatórios disponíveis</h3></div>
+      <table>
+        <thead><tr><th>Nome</th><th>Período</th><th>Formato</th><th></th></tr></thead>
+        <tbody>
+          ${['Visão geral do relacionamento','Desempenho de SLA','Volume de chamados','Projetos e entregas','Documentos coletados'].map(n=>`
+          <tr><td><strong>${n}</strong></td><td>Últimos 90 dias</td><td><span class="tag tag-red">PDF</span> <span class="tag tag-green">XLSX</span></td>
+          <td><button class="icon-btn" onclick="event.stopPropagation();alert('Baixando ${n}...')">⬇</button></td></tr>`).join('')}
+        </tbody>
+      </table>
+    </div>
+    <div class="card">
+    <div class="card" style="display:flex;flex-direction:column;">
+      <div class="section-title"><h3>Desempenho de SLA</h3></div>
+      <div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;">
+        <svg width="150" height="90" viewBox="0 0 100 55">
+          <path d="M5 50 A45 45 0 0 1 95 50" fill="none" stroke="#e6e9f0" stroke-width="9"/>
+          <path d="M5 50 A45 45 0 0 1 87 22" fill="none" stroke="#1e9e6b" stroke-width="9" stroke-linecap="round"/>
+        </svg>
+        <div style="font-size:24px;font-weight:800;margin-top:-8px;">92%</div>
+        <div style="font-size:11.5px;color:var(--ink-500);">Resolução no prazo · Meta 90%</div>
+      </div>
+    </div>
+  </div>
+  `;
+}
+
+/* ---------------- PAGE: CONHECIMENTO / HISTÓRICO / CONTATOS (simple) ---------------- */
+function contatoCard(c){
+  return `
+    <div class="card">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;">
+        <div class="c-avatar" style="width:42px;height:42px;font-size:14px;">${c.nome.split(' ').map(w=>w[0]).slice(0,2).join('')}</div>
+        <div><div style="font-weight:700;">${c.nome}</div><div style="font-size:12px;color:var(--ink-500);">${c.area}</div></div>
+      </div>
+      <div style="font-size:12.5px;color:var(--ink-700);margin-bottom:4px;">☎ ${c.tel}</div>
+      <div style="font-size:12.5px;color:var(--blue-600);">✉ ${c.mail}</div>
+    </div>`;
+}
+function pageContatos(){
+  const geral = contatos.filter(c=>c.grupo==='Geral');
+  const produtos = contatos.filter(c=>c.grupo==='Produtos');
+  return `
+  <div class="page-head"><h1>Contatos Responsáveis</h1><p>Encontre rapidamente quem falar em cada área da B3.</p></div>
+
+  <div class="section-title"><h3>Áreas gerais</h3></div>
+  <div class="grid g3" style="margin-bottom:26px;">
+    ${geral.map(contatoCard).join('')}
+  </div>
+
+  <div class="section-title"><h3>Contatos por produto</h3></div>
+  <p style="font-size:12.5px;color:var(--ink-500);margin:-8px 0 14px;">Responsáveis específicos para dúvidas sobre cada categoria de dado de mercado.</p>
+  <div class="grid g3">
+    ${produtos.map(contatoCard).join('')}
+  </div>
+  `;
+}
+function pageConhecimento(){
+  return `
+  <div class="page-head"><h1>🛟 Suporte</h1><p>Artigos e guias para te ajudar nos processos com a B3.</p></div>
+  <div class="filters"><input class="fake-input grow" placeholder="Buscar artigos..." oninput="renderArtigos(this.value)"></div>
+  <div class="grid g3" id="artigosGrid"></div>
+  `;
+}
+function renderArtigos(search=''){
+  const grid=document.getElementById('artigosGrid');
+  if(!grid) return;
+  const filtered = knowledgeArtigos.filter(a=>a.toLowerCase().includes(search.toLowerCase()));
+  grid.innerHTML = filtered.map(a=>`<div class="card"><div style="font-size:20px;margin-bottom:8px;">📘</div><strong style="font-size:13.5px;">${a}</strong><p style="font-size:12px;color:var(--ink-500);margin:8px 0 0;">Guia atualizado · 5 min de leitura</p></div>`).join('')
+    || `<p style="color:var(--ink-500);font-size:13px;padding:12px;">Nenhum artigo encontrado.</p>`;
+}
+const knowledgeArtigos=["Como preencher o Formulário Comercial","Prazos de SLA por tipo de processo","Passo a passo: publicação de novo produto","Erros comuns na atualização de dados de mercado","Como solicitar acesso a sistemas B3","Como solicitar ajuda para um analista da B3","Política comercial entre vendors e B3","Como acompanhar chamados","Como exportar dados"];
+function pageHistorico(){
+  return `
+  <div class="page-head"><h1>Histórico de Comunicação</h1><p>Todas as trocas de mensagens e notificações com a B3.</p></div>
+  <div class="card" style="padding:0;">
+    <table>
+      <thead><tr><th>Data</th><th>Assunto</th><th>Canal</th><th>Responsável</th></tr></thead>
+      <tbody>
+        ${chamados.map(c=>`<tr><td>${c.tempo}</td><td>${c.titulo}</td><td>Portal</td><td>${c.responsavel}</td></tr>`).join('')}
+      </tbody>
+    </table>
+  </div>
+  `;
+}
+
+/* ---------------- MODAL ---------------- */
+function openModal(type, arg){
+  let title="", body="", noFooter=false;
+  if(type==='novoChamado'){
+    title="Abrir novo chamado";
+    noFooter=true;
+    body=`
+      <div style="display:flex;flex-direction:column;gap:14px;">
+        <div>
+          <label style="font-size:11.5px;font-weight:700;color:var(--ink-500);display:block;margin-bottom:6px;">Nome do chamado</label>
+          <input id="nc-nome" type="text" placeholder="Ex.: Divergência nos dados publicados" style="width:100%;padding:10px 12px;border-radius:9px;border:1px solid var(--line);font-size:13px;font-family:var(--font);">
+        </div>
+        <div>
+          <label style="font-size:11.5px;font-weight:700;color:var(--ink-500);display:block;margin-bottom:6px;">Prioridade</label>
+          <select id="nc-prioridade" style="width:100%;padding:10px 12px;border-radius:9px;border:1px solid var(--line);font-size:13px;font-family:var(--font);font-weight:500;">
+            <option>Baixa</option>
+            <option selected>Média</option>
+            <option>Alta</option>
+          </select>
+        </div>
+        <div>
+          <label style="font-size:11.5px;font-weight:700;color:var(--ink-500);display:block;margin-bottom:6px;">Descrição da demanda</label>
+          <textarea id="nc-descricao" rows="4" placeholder="Descreva o que está acontecendo com o máximo de detalhes possível..." style="width:100%;padding:10px 12px;border-radius:9px;border:1px solid var(--line);font-size:13px;font-family:var(--font);resize:vertical;"></textarea>
+        </div>
+        <p id="nc-erro" class="hidden" style="color:var(--red-500);font-size:12px;margin:0;">Preencha o nome do chamado e a descrição antes de salvar.</p>
+        <div style="display:flex;gap:10px;margin-top:2px;">
+          <button class="btn-primary" onclick="salvarNovoChamado()">Salvar chamado</button>
+          <button class="btn-outline" onclick="this.closest('div[style*=fixed]').remove()">Cancelar</button>
+        </div>
+      </div>`;
+  }
+  else if(type==='comentario'){ title="Adicionar comentário"; body="<p style='color:var(--ink-500);font-size:13px;'>Campo de comentário para o chamado "+chamados[state.chamadoAtivo].id+" (simulação).</p>"; }
+  else if(type==='doc'){ title=arg; body="<p style='color:var(--ink-500);font-size:13px;'>Pré-visualização do documento (simulação).</p>"; }
+  else if(type==='projeto'){ const p=projetos[arg]; title=p.nome; body=`<div class="kv-grid"><div><div class="k">ID</div><div class="v">${p.id}</div></div><div><div class="k">Área</div><div class="v">${p.area}</div></div><div><div class="k">Progresso</div><div class="v">${p.progresso}%</div></div><div><div class="k">Status</div><div class="v">${p.status}</div></div></div><div style="margin-top:14px;"><div class="k">O que falta</div><p style="font-size:13px;color:var(--ink-700);margin:6px 0 0;line-height:1.5;">${p.pendencia}</p></div>`; }
+  const overlay = el(`<div style="position:fixed;inset:0;background:rgba(11,21,38,.5);display:flex;align-items:center;justify-content:center;z-index:50;" onclick="if(event.target===this)this.remove()">
+    <div style="background:#fff;border-radius:14px;padding:22px 24px;width:440px;max-width:90vw;box-shadow:0 20px 60px rgba(0,0,0,.25);">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;"><strong style="font-size:15px;">${title}</strong><span style="cursor:pointer;color:var(--ink-500);" onclick="this.closest('div[style*=fixed]').remove()">✕</span></div>
+      ${body}
+      ${noFooter?'':'<button class="btn-primary" style="margin-top:16px;" onclick="this.closest(\'div[style*=fixed]\').remove()">Fechar</button>'}
+    </div>
+  </div>`);
+  document.body.appendChild(overlay);
+  if(type==='novoChamado'){ setTimeout(()=>document.getElementById('nc-nome')?.focus(), 30); }
+}
+
+function salvarNovoChamado(){
+  const nome = document.getElementById('nc-nome').value.trim();
+  const prioridade = document.getElementById('nc-prioridade').value;
+  const descricao = document.getElementById('nc-descricao').value.trim();
+  if(!nome || !descricao){
+    document.getElementById('nc-erro').classList.remove('hidden');
+    return;
+  }
+  const nextNum = 1246 + chamados.filter(c=>c.id.startsWith('#CH-124')).length + Math.floor(Math.random()*3);
+  const novo = {
+    id: "#CH-"+(1245+chamados.length+1),
+    titulo: nome,
+    status: "Recebido",
+    cor: "amber",
+    tempo: "Agora mesmo",
+    prioridade: prioridade,
+    sla: "3 dias úteis",
+    categoria: "Geral",
+    produto: "—",
+    area: "Central de Relacionamento",
+    responsavel: "Tatekawa",
+    descricao: descricao
+  };
+  chamados.unshift(novo);
+  state.chamadoAtivo = 0;
+  document.querySelector('div[style*="position:fixed"]')?.remove();
+  go('acompanhamento');
+}
+
+/* ---------------- ROUTER ---------------- */
+function go(page){ state.page=page; render(); }
+function render(){
+  document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('active', b.dataset.page===state.page));
+  const content = document.getElementById('content');
+  const pages = {
+    inicio: pageInicio, projetos: pageProjetos, processos: pageProcessos,
+    acompanhamento: pageAcompanhamento, conhecimento: pageConhecimento,
+    contatos: pageContatos, documentos: pageDocumentos, historico: pageHistorico,
+    relatorios: pageRelatorios
+  };
+  content.innerHTML = (pages[state.page]||pageInicio)();
+  if(state.page==='inicio') renderKanban();
+  if(state.page==='acompanhamento'){ renderChamadosList(); renderChamadoDetail(); }
+  if(state.page==='documentos') renderDocTable();
+  if(state.page==='conhecimento') renderArtigos();
+  if(state.page==='projetos'){ renderProjetosTable(); renderProjetosKanban(); }
+}
+document.getElementById('nav').addEventListener('click', e=>{
+  const btn = e.target.closest('button[data-page]');
+  if(btn) go(btn.dataset.page);
+});
+
+/* ---------------- TOPBAR: NOTIFICAÇÕES, AJUDA, CONTA ---------------- */
+const notificacoes = [
+  {ic:"🎫",title:"Chamado #CH-1244 atualizado",sub:"Correção de Política Comercial está em andamento · há 1h"},
+  {ic:"📄",title:"Novo documento disponível",sub:"Política Comercial - Diretrizes.pdf foi atualizado · há 3h"},
+  {ic:"⏳",title:"Pendência crítica",sub:"3 documentos obrigatórios ainda não foram enviados · ontem"},
+];
+
+function renderNotifDropdown(){
+  const panel=document.getElementById('notifDropdown');
+  if(notificacoes.length===0){
+    panel.innerHTML = `<div class="dd-head">Notificações</div><div class="dd-empty">Não há atualizações</div>`;
+  } else {
+    panel.innerHTML = `<div class="dd-head">Notificações</div>` +
+      notificacoes.map(n=>`<div class="dd-item"><span class="dd-ic">${n.ic}</span><div><div class="dd-title">${n.title}</div><div class="dd-sub">${n.sub}</div></div></div>`).join('');
+  }
+}
+
+function renderUserDropdown(){
+  const panel=document.getElementById('userDropdown');
+  panel.innerHTML = `
+    <div class="dd-menu-item" onclick="closeAllDropdowns(); openVendorProfile();">👤 Ver perfil</div>
+    <div class="dd-menu-item" onclick="alert('Selecione a conta que deseja acessar (simulação).'); closeAllDropdowns();">🔁 Trocar de conta</div>
+    <div class="dd-menu-item danger" onclick="if(confirm('Deseja realmente sair do Portal Vendor?')){ alert('Sessão encerrada (simulação).'); } closeAllDropdowns();">🚪 Logout</div>
+  `;
+}
+
+function closeAllDropdowns(){
+  document.getElementById('notifDropdown').classList.add('hidden');
+  document.getElementById('userDropdown').classList.add('hidden');
+}
+
+/* ---------------- PERFIL DO VENDOR ---------------- */
+const vendorProfile = {
+  empresa: "Vendor Solutions Ltda.",
+  cnpj: "12.345.678/0001-90",
+  segmento: "Tecnologia · Dados Financeiros",
+  status: "Ativo",
+  vendorDesde: "15/03/2022",
+  endereco: "Av. Brigadeiro Faria Lima, 1500 - São Paulo/SP",
+  contatoNome: "João da Silva",
+  contatoCargo: "Gestor de Relacionamento",
+  email: "joao.silva@vendorsolutions.com.br",
+  telefone: "+55 (11) 4002-8900",
+  responsavelB3: "Tatekawa (Área Comercial)",
+  processosAtivos: 5,
+  chamadosAbertos: 12,
+  documentos: 356
+};
+
+function openVendorProfile(){
+  const v = vendorProfile;
+  const overlay = el(`<div style="position:fixed;inset:0;background:rgba(11,21,38,.5);display:flex;align-items:center;justify-content:center;z-index:50;" onclick="if(event.target===this)this.remove()">
+    <div style="background:#fff;border-radius:14px;width:520px;max-width:92vw;max-height:88vh;overflow:auto;box-shadow:0 20px 60px rgba(0,0,0,.25);">
+
+      <div style="background:linear-gradient(135deg,#020e63 0%,#0015a3 60%,#01105e 100%);padding:24px;border-radius:14px 14px 0 0;position:relative;">
+        <span style="position:absolute;top:14px;right:16px;cursor:pointer;color:#fff;font-size:16px;" onclick="this.closest('div[style*=fixed]').remove()">✕</span>
+        <div style="display:flex;align-items:center;gap:14px;">
+          <div style="width:56px;height:56px;border-radius:12px;background:rgba(255,255,255,.15);color:#fff;font-weight:800;font-size:20px;display:flex;align-items:center;justify-content:center;flex-shrink:0;">VS</div>
+          <div>
+            <div style="color:#fff;font-size:17px;font-weight:800;">${v.empresa}</div>
+            <div style="color:#c6cde0;font-size:12.5px;margin-top:2px;">${v.segmento}</div>
+            <span class="tag tag-green" style="margin-top:8px;display:inline-block;">${v.status}</span>
+          </div>
+        </div>
+      </div>
+
+      <div style="padding:22px 24px;">
+        <div class="grid g3" style="margin-bottom:20px;">
+          <div class="card kpi" style="box-shadow:none;border:1px solid var(--line);padding:12px;">
+            <div class="k-label" style="margin-bottom:4px;">Processos ativos</div>
+            <div class="k-value" style="font-size:20px;">${v.processosAtivos}</div>
+          </div>
+          <div class="card kpi" style="box-shadow:none;border:1px solid var(--line);padding:12px;">
+            <div class="k-label" style="margin-bottom:4px;">Chamados abertos</div>
+            <div class="k-value" style="font-size:20px;">${v.chamadosAbertos}</div>
+          </div>
+          <div class="card kpi" style="box-shadow:none;border:1px solid var(--line);padding:12px;">
+            <div class="k-label" style="margin-bottom:4px;">Documentos</div>
+            <div class="k-value" style="font-size:20px;">${v.documentos}</div>
+          </div>
+        </div>
+
+        <div class="section-title" style="margin-bottom:10px;"><h3 style="font-size:13px;">Dados da empresa</h3></div>
+        <div class="kv-grid" style="margin-bottom:18px;">
+          <div><div class="k">CNPJ</div><div class="v">${v.cnpj}</div></div>
+          <div><div class="k">Vendor desde</div><div class="v">${v.vendorDesde}</div></div>
+          <div style="grid-column:1 / -1;"><div class="k">Endereço</div><div class="v">${v.endereco}</div></div>
+        </div>
+
+        <div class="section-title" style="margin-bottom:10px;"><h3 style="font-size:13px;">Contato principal</h3></div>
+        <div class="kv-grid" style="margin-bottom:18px;">
+          <div><div class="k">Nome</div><div class="v">${v.contatoNome}</div></div>
+          <div><div class="k">Cargo</div><div class="v">${v.contatoCargo}</div></div>
+          <div><div class="k">E-mail</div><div class="v" style="color:var(--blue-600);">${v.email}</div></div>
+          <div><div class="k">Telefone</div><div class="v">${v.telefone}</div></div>
+        </div>
+
+        <div class="section-title" style="margin-bottom:10px;"><h3 style="font-size:13px;">Relacionamento B3</h3></div>
+        <div class="kv-grid" style="margin-bottom:22px;">
+          <div style="grid-column:1 / -1;"><div class="k">Responsável na B3</div><div class="v">${v.responsavelB3}</div></div>
+        </div>
+
+        <div style="display:flex;gap:10px;">
+          <button class="btn-blue" onclick="alert('Edição de perfil (simulação).')">✏️ Editar perfil</button>
+          <button class="btn-outline" onclick="this.closest('div[style*=fixed]').remove()">Fechar</button>
+        </div>
+      </div>
+    </div>
+  </div>`);
+  document.body.appendChild(overlay);
+}
+
+document.getElementById('bellBtn').addEventListener('click', e=>{
+  e.stopPropagation();
+  const panel=document.getElementById('notifDropdown');
+  const willOpen = panel.classList.contains('hidden');
+  closeAllDropdowns();
+  if(willOpen){ renderNotifDropdown(); panel.classList.remove('hidden'); document.getElementById('bellDot').style.display='none'; }
+});
+
+document.getElementById('userChip').addEventListener('click', e=>{
+  e.stopPropagation();
+  const panel=document.getElementById('userDropdown');
+  const willOpen = panel.classList.contains('hidden');
+  closeAllDropdowns();
+  if(willOpen){ renderUserDropdown(); panel.classList.remove('hidden'); }
+});
+
+document.getElementById('helpBtn').addEventListener('click', ()=>{
+  closeAllDropdowns();
+  go('conhecimento');
+});
+
+document.addEventListener('click', ()=>{ closeAllDropdowns(); });
+
+/* ---------------- SIDEBAR COLLAPSE ---------------- */
+function toggleSidebar(hide){
+  const sidebar = document.querySelector('.sidebar');
+  const reopenBtn = document.getElementById('sidebarReopenBtn');
+  if(hide){
+    sidebar.style.display='none';
+    reopenBtn.classList.remove('hidden');
+  } else {
+    sidebar.style.display='';
+    reopenBtn.classList.add('hidden');
+  }
+}
+document.getElementById('sidebarToggleBtn').addEventListener('click', e=>{ e.stopPropagation(); toggleSidebar(true); });
+document.getElementById('sidebarReopenBtn').addEventListener('click', e=>{ e.stopPropagation(); toggleSidebar(false); });
+
+render();
+</script>
+</body>
+</html>
